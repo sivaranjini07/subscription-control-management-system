@@ -1,0 +1,569 @@
+
+/* ==============================
+   GENERAL PAGE STYLING
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8faff, #e8edff);
+  color: #252b36;
+}
+
+.container {
+  width: 90%;
+  max-width: 450px;
+  margin: 60px auto;
+  padding: 35px;
+  background-color: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(35, 48, 90, 0.10);
+}
+
+/* ==============================
+   HEADINGS AND TEXT
+================================ */
+
+h1,
+h2,
+h3,
+h4 {
+  color: #203b60;
+}
+
+h1,
+h2 {
+  text-align: center;
+}
+
+h1 {
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+h2 {
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+p {
+  color: #687589;
+  line-height: 1.6;
+}
+
+/* ==============================
+   FORMS AND INPUTS
+================================ */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #39465a;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+  border: 1px solid #d4dbea;
+  border-radius: 7px;
+  font-size: 14px;
+  background-color: #fbfcff;
+  color: #252b36;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+/* ==============================
+   BUTTONS
+================================ */
+
+button {
+  padding: 11px 18px;
+  margin: 5px 0;
+  background-color: #4f46e5;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #3730a3;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+a {
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   ERROR MESSAGE
+================================ */
+
+.error-message {
+  color: #dc2626;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+/* ==============================
+   HOME PAGE
+================================ */
+
+.home-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+}
+
+/* Header */
+
+.home-header {
+  width: 100%;
+  text-align: center;
+  padding: 75px 20px 65px;
+  background: linear-gradient(120deg, #172554, #3730a3, #4f46e5);
+}
+
+.home-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.home-header h1::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 4px;
+  background-color: #a5b4fc;
+  border-radius: 5px;
+  margin: 15px auto 0;
+}
+
+.home-header p {
+  color: #e0e7ff;
+  font-size: 15px;
+  margin-top: 15px;
+}
+
+/* User and Admin cards */
+
+.home-options {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  padding: 35px 20px;
+}
+
+.option-card {
+  width: 320px;
+  min-height: 285px;
+  padding: 32px 28px;
+  background-color: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 13px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(35, 48, 90, 0.09);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.option-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(35, 48, 90, 0.14);
+}
+
+.option-card h2 {
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.option-card p {
+  min-height: 65px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.option-card a {
+  display: block;
+}
+
+.option-card button {
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.option-card .secondary-button {
+  background-color: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #dbe2ff;
+}
+
+.option-card .secondary-button:hover {
+  background-color: #e0e7ff;
+}
+
+/* Footer */
+
+.home-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-top: 1px solid #e1e5eb;
+  text-align: center;
+}
+
+.home-footer p {
+  margin: 0;
+  font-size: 13px;
+  color: #788393;
+}
+
+/* ==============================
+   DASHBOARD SECTIONS
+================================ */
+
+ul {
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 12px;
+  color: #39465a;
+}
+
+.plan,
+.subscription {
+  padding: 16px;
+  margin: 15px 0;
+  background-color: #ffffff;
+  border: 1px solid #e1e5eb;
+  border-radius: 8px;
+}
+
+/* ==============================
+   DASHBOARD BACKGROUND
+================================ */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2ff, #f8faff);
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 6%;
+  background: linear-gradient(120deg, #172554, #3730a3);
+  border-bottom: none;
+}
+
+.dashboard-header h1,
+.dashboard-header h2 {
+  color: #ffffff;
+  text-align: left;
+  margin-bottom: 5px;
+  font-size: 27px;
+}
+
+.dashboard-header p {
+  color: #dbe4ff;
+  margin: 0;
+  font-size: 14px;
+}
+
+.dashboard-header button {
+  background-color: #ffffff;
+  color: #3730a3;
+  padding: 10px 22px;
+}
+
+.dashboard-header button:hover {
+  background-color: #e0e7ff;
+}
+
+/* ==============================
+   DASHBOARD CONTENT
+================================ */
+
+.dashboard-content {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 35px 25px;
+}
+
+.dashboard-section {
+  background-color: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(35, 48, 90, 0.06);
+}
+
+.dashboard-section h2,
+.dashboard-section h3 {
+  text-align: left;
+  font-size: 22px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.section-description {
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.empty-message {
+  background-color: #f5f7ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 7px;
+  padding: 22px;
+  text-align: center;
+}
+
+/* ==============================
+   PLAN CARDS
+================================ */
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-plan-card {
+  background-color: #ffffff;
+  padding: 25px;
+  border: 1px solid #e0e7ff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(35, 48, 90, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-plan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(35, 48, 90, 0.10);
+}
+
+.dashboard-plan-card h3,
+.dashboard-plan-card h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #203b60;
+  font-size: 19px;
+}
+
+.dashboard-plan-card p {
+  font-size: 14px;
+}
+
+.plan-price {
+  text-align: left;
+  font-size: 27px;
+  font-weight: 700;
+  color: #4f46e5;
+  margin: 20px 0 8px;
+}
+
+.plan-duration {
+  color: #687589;
+  margin-bottom: 18px;
+}
+
+.dashboard-plan-card button {
+  width: 100%;
+}
+
+/* ==============================
+   SUBSCRIPTION CARDS
+================================ */
+
+.subscriptions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.subscription-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  background-color: #ffffff;
+  border: 1px solid #e0e7ff;
+  border-radius: 9px;
+}
+
+.subscription-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.subscription-card p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.status-label {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.status-label.active {
+  color: #218653;
+}
+
+.status-label.cancelled {
+  color: #bd4141;
+}
+
+.status-label.expired {
+  color: #8a6d3b;
+}
+
+/* Cancel button */
+
+.cancel-button {
+  background-color: #ffffff;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  white-space: nowrap;
+}
+
+.cancel-button:hover {
+  background-color: #c0392b;
+  color: #ffffff;
+}
+
+/* ==============================
+   DASHBOARD MESSAGE
+================================ */
+
+.dashboard-message {
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-left: 4px solid #4f46e5;
+  padding: 13px 16px;
+  margin-bottom: 25px;
+  border-radius: 6px;
+  color: #3730a3;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 700px) {
+  .home-header {
+    padding: 50px 15px 40px;
+  }
+
+  .home-header h1 {
+    font-size: 26px;
+  }
+
+  .home-options {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .option-card {
+    width: 100%;
+    max-width: 350px;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .dashboard-header h1,
+  .dashboard-header h2 {
+    font-size: 21px;
+  }
+
+  .dashboard-content {
+    padding: 25px 16px;
+  }
+
+  .dashboard-section {
+    padding: 18px;
+  }
+
+  .subscription-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    width: 90%;
+    margin: 30px auto;
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 21px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}
