@@ -15,16 +15,16 @@ function AdminLogin() {
     setMessage("");
 
     try {
-      const response = await axios.post(
+      await axios.post(
         "http://localhost:5000/api/auth/admin/login",
         {
           email,
           password
+        },
+        {
+          withCredentials: true
         }
       );
-
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("role", "ADMIN");
 
       navigate("/admin/dashboard");
     } catch (error) {

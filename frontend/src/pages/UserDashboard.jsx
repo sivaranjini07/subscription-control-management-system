@@ -3,37 +3,31 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+const API_URL = "http://localhost:5000";
+
 function UserDashboard() {
   const [plans, setPlans] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
   const [message, setMessage] = useState("");
 
   const navigate = useNavigate();
-  const token = localStorage.getItem("token");
 
   useEffect(() => {
-    if (!token || localStorage.getItem("role") !== "USER") {
-      navigate("/login");
-      return;
-    }
-
     fetchData();
   }, []);
 
   const fetchData = async () => {
     try {
       const planResponse = await axios.get(
-        "http://localhost:5000/api/plans"
+        `${API_URL}/api/plans`
       );
 
       setPlans(planResponse.data.plans || []);
 
       const subscriptionResponse = await axios.get(
-        "http://localhost:5000/api/subscriptions/my",
+        `${API_URL}/api/subscriptions/my`,
         {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+          withCredentials: true
         }
       );
 
@@ -41,6 +35,12 @@ function UserDashboard() {
         subscriptionResponse.data.subscriptions || []
       );
     } catch (error) {
+      if (error.response?.status === 401 ||
+          error.response?.status === 403) {
+        navigate("/user/login");
+        return;
+      }
+
       setMessage(
         error.response?.data?.message ||
         "Unable to load dashboard"
@@ -51,17 +51,15 @@ function UserDashboard() {
   const subscribe = async (planId) => {
     try {
       await axios.post(
-        "http://localhost:5000/api/subscriptions",
+        `${API_URL}/api/subscriptions`,
         { planId },
         {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+          withCredentials: true
         }
       );
 
       setMessage("Subscription created successfully!");
-      fetchData();
+      await fetchData();
     } catch (error) {
       setMessage(
         error.response?.data?.message ||
@@ -73,17 +71,15 @@ function UserDashboard() {
   const cancelSubscription = async (subscriptionId) => {
     try {
       await axios.patch(
-        `http://localhost:5000/api/subscriptions/${subscriptionId}/cancel`,
+        `${API_URL}/api/subscriptions/${subscriptionId}/cancel`,
         {},
         {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
+          withCredentials: true
         }
       );
 
       setMessage("Subscription cancelled successfully!");
-      fetchData();
+      await fetchData();
     } catch (error) {
       setMessage(
         error.response?.data?.message ||
@@ -92,16 +88,25 @@ function UserDashboard() {
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    navigate("/login");
+  const logout = async () => {
+    try {
+      await axios.post(
+        `${API_URL}/api/auth/logout`,
+        {},
+        {
+          withCredentials: true
+        }
+      );
+
+      navigate("/user/login");
+    } catch (error) {
+      setMessage("Unable to logout. Please try again.");
+    }
   };
 
   return (
     <div className="dashboard-page">
 
-      {/* Dashboard Header */}
       <header className="dashboard-header">
         <div>
           <h1>User Dashboard</h1>
@@ -115,16 +120,15 @@ function UserDashboard() {
 
       <main className="dashboard-content">
 
-        {/* Message */}
         {message && (
           <div className="dashboard-message">
             {message}
           </div>
         )}
 
-        {/* Available Plans */}
         <section className="dashboard-section">
           <h2>Available Plans</h2>
+
           <p className="section-description">
             Explore our available plans and choose the one
             that suits your needs.
@@ -139,7 +143,6 @@ function UserDashboard() {
               {plans.map((plan) => (
                 <div className="dashboard-plan-card" key={plan._id}>
                   <h3>{plan.planName}</h3>
-
                   <p>{plan.description}</p>
 
                   <h2 className="plan-price">
@@ -161,7 +164,6 @@ function UserDashboard() {
           )}
         </section>
 
-        {/* My Subscriptions */}
         <section className="dashboard-section">
           <h2>My Subscriptions</h2>
 
