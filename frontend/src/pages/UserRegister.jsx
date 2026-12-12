@@ -22,17 +22,19 @@ function UserRegister() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage("");
 
     try {
-      const response = await axios.post(
+      await axios.post(
         "http://localhost:5000/api/auth/user/register",
-        formData
+        formData,
+        {
+          withCredentials: true
+        }
       );
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("role", "USER");
-
       setMessage("Registration successful!");
+
       navigate("/user/login");
     } catch (error) {
       setMessage(
@@ -78,7 +80,15 @@ function UserRegister() {
       </form>
 
       <p>{message}</p>
-      <p>Already registered? <Link to="/user/login">Login</Link></p>
+
+      <p>
+        Already registered?{" "}
+        <Link to="/user/login">Login</Link>
+      </p>
+
+      <p>
+        <Link to="/">Back to Home</Link>
+      </p>
     </div>
   );
 }

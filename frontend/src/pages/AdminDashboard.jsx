@@ -7,7 +7,6 @@ const API = "http://localhost:5000/api";
 
 function AdminDashboard() {
   const navigate = useNavigate();
-  const token = localStorage.getItem("token");
 
   const [plans, setPlans] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
@@ -22,22 +21,32 @@ function AdminDashboard() {
 
   const [editingId, setEditingId] = useState(null);
 
-  // Reference to the plan form
   const formSectionRef = useRef(null);
 
-  const headers = {
-    Authorization: `Bearer ${token}`
+  const requestConfig = {
+    withCredentials: true
   };
 
   useEffect(() => {
-    if (!token || localStorage.getItem("role") !== "ADMIN") {
-      navigate("/admin/login");
-      return;
-    }
-
-    fetchPlans();
-    fetchSubscriptions();
+    fetchData();
   }, []);
+
+  // Fetch plans and subscriptions
+  const fetchData = async () => {
+    try {
+      await Promise.all([
+        fetchPlans(),
+        fetchSubscriptions()
+      ]);
+    } catch (error) {
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403
+      ) {
+        navigate("/admin/login");
+      }
+    }
+  };
 
   // Fetch all active plans
   const fetchPlans = async () => {
@@ -45,6 +54,12 @@ function AdminDashboard() {
       const response = await axios.get(`${API}/plans`);
       setPlans(response.data.plans || []);
     } catch (error) {
+      if (error.response?.status === 401 ||
+          error.response?.status === 403) {
+        navigate("/admin/login");
+        return;
+      }
+
       setMessage(
         error.response?.data?.message || "Unable to fetch plans"
       );
@@ -56,13 +71,20 @@ function AdminDashboard() {
     try {
       const response = await axios.get(
         `${API}/subscriptions/admin/all`,
-        { headers }
+        requestConfig
       );
 
       setSubscriptions(response.data.subscriptions || []);
     } catch (error) {
+      if (error.response?.status === 401 ||
+          error.response?.status === 403) {
+        navigate("/admin/login");
+        return;
+      }
+
       setMessage(
-        error.response?.data?.message || "Unable to fetch subscriptions"
+        error.response?.data?.message ||
+        "Unable to fetch subscriptions"
       );
     }
   };
@@ -103,7 +125,7 @@ function AdminDashboard() {
         await axios.put(
           `${API}/plans/${editingId}`,
           data,
-          { headers }
+          requestConfig
         );
 
         setMessage("Plan updated successfully!");
@@ -111,7 +133,7 @@ function AdminDashboard() {
         await axios.post(
           `${API}/plans`,
           data,
-          { headers }
+          requestConfig
         );
 
         setMessage("Plan created successfully!");
@@ -121,8 +143,15 @@ function AdminDashboard() {
       await fetchPlans();
 
     } catch (error) {
+      if (error.response?.status === 401 ||
+          error.response?.status === 403) {
+        navigate("/admin/login");
+        return;
+      }
+
       setMessage(
-        error.response?.data?.message || "Plan operation failed"
+        error.response?.data?.message ||
+        "Plan operation failed"
       );
     }
   };
@@ -140,7 +169,6 @@ function AdminDashboard() {
 
     setMessage("");
 
-    // Scroll to the update form
     setTimeout(() => {
       formSectionRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -155,12 +183,13 @@ function AdminDashboard() {
       "Are you sure you want to deactivate this plan?"
     );
 
-    if (!confirmDelete) {
-      return;
-    }
+    if (!confirmDelete) return;
 
     try {
-      await axios.delete(`${API}/plans/${id}`, { headers });
+      await axios.delete(
+        `${API}/plans/${id}`,
+        requestConfig
+      );
 
       setMessage("Plan deactivated successfully!");
 
@@ -171,23 +200,37 @@ function AdminDashboard() {
       await fetchPlans();
 
     } catch (error) {
+      if (error.response?.status === 401 ||
+          error.response?.status === 403) {
+        navigate("/admin/login");
+        return;
+      }
+
       setMessage(
-        error.response?.data?.message || "Unable to deactivate plan"
+        error.response?.data?.message ||
+        "Unable to deactivate plan"
       );
     }
   };
 
   // Logout
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("role");
-    navigate("/admin/login");
+  const logout = async () => {
+    try {
+      await axios.post(
+        `${API}/auth/logout`,
+        {},
+        requestConfig
+      );
+
+      navigate("/admin/login");
+    } catch (error) {
+      setMessage("Unable to logout. Please try again.");
+    }
   };
 
   return (
     <div className="dashboard-page">
 
-      {/* Dashboard Header */}
       <header className="dashboard-header">
         <div>
           <h2>Admin Dashboard</h2>
@@ -201,7 +244,6 @@ function AdminDashboard() {
 
       <main className="dashboard-content">
 
-        {/* Create or Update Plan */}
         <section
           className="dashboard-section"
           ref={formSectionRef}
@@ -270,14 +312,10 @@ function AdminDashboard() {
           </form>
         </section>
 
-        {/* Success or Error Message */}
         {message && (
-          <p className="dashboard-message">
-            {message}
-          </p>
+          <p className="dashboard-message">{message}</p>
         )}
 
-        {/* Manage Plans */}
         <section className="dashboard-section">
           <h3>Manage Plans</h3>
 
@@ -294,7 +332,6 @@ function AdminDashboard() {
                   key={plan._id}
                 >
                   <h4>{plan.planName}</h4>
-
                   <p>{plan.description}</p>
 
                   <p className="plan-price">
@@ -326,7 +363,6 @@ function AdminDashboard() {
           )}
         </section>
 
-        {/* All Subscriptions */}
         <section className="dashboard-section">
           <h3>All Subscriptions</h3>
 

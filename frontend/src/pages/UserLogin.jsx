@@ -20,10 +20,12 @@ function UserLogin() {
         {
           email,
           password
+        },
+        {
+          withCredentials: true
         }
       );
 
-      localStorage.setItem("token", response.data.token);
       localStorage.setItem("role", "USER");
 
       navigate("/user/dashboard");
